@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Katalog UMKM Sawahlunto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+        }
+        .text-sawahlunto-blue {
+            color: #004481; /* Warna biru tua sesuai desain */
+        }
+        .bg-sawahlunto-blue {
+            background-color: #004481;
+        }
+        .border-sawahlunto-blue {
+            border-color: #004481;
+        }
+        .hover\:bg-sawahlunto-blue-light:hover {
+            background-color: #0e67b2;
+        }
+        .image-thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+        .image-thumbnail.active {
+            border-color: #004481;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navbar -->
+    <header class="bg-white shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-sawahlunto-blue">
+                E-Katalog Sawahlunto
+            </div>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="#home" class="text-gray-600 hover:text-sawahlunto-blue transition-colors font-medium">Beranda</a></li>
+                <li><a href="#kategori" class="text-gray-600 hover:text-sawahlunto-blue transition-colors font-medium">Kategori</a></li>
+                <li><a href="#kecamatan" class="text-gray-600 hover:text-sawahlunto-blue transition-colors font-medium">Kecamatan</a></li>
+                <li><a href="#tentang" class="text-gray-600 hover:text-sawahlunto-blue transition-colors font-medium">Tentang</a></li>
+                <li><a href="#kontak" class="text-gray-600 hover:text-sawahlunto-blue transition-colors font-medium">Kontak</a></li>
+            </ul>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md py-2">
+            <ul class="flex flex-col space-y-2 px-4">
+                <li><a href="#home" class="block py-2 text-gray-600 hover:text-sawahlunto-blue transition-colors">Beranda</a></li>
+                <li><a href="#kategori" class="block py-2 text-gray-600 hover:text-sawahlunto-blue transition-colors">Kategori</a></li>
+                <li><a href="#kecamatan" class="block py-2 text-gray-600 hover:text-sawahlunto-blue transition-colors">Kecamatan</a></li>
+                <li><a href="#tentang" class="block py-2 text-gray-600 hover:text-sawahlunto-blue transition-colors">Tentang</a></li>
+                <li><a href="#kontak" class="block py-2 text-gray-600 hover:text-sawahlunto-blue transition-colors">Kontak</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Home Section with Image Banner -->
+        <section id="home" class="mb-12">
+            <div class="relative bg-white shadow-lg rounded-2xl overflow-hidden">
+                <!-- Placeholder Image - Replace with a professional image of Sawahlunto -->
+                <img src="https://placehold.co/1200x400/004481/ffffff?text=E-Katalog+UMKM+Sawahlunto" alt="Banner E-Katalog UMKM Sawahlunto" class="w-full h-auto object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center p-8 text-center">
+                    <div>
+                        <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">E-Katalog UMKM Sawahlunto</h1>
+                        <p class="text-lg md:text-2xl font-medium text-white mb-6">Digitalisasi untuk Kemandirian Ekonomi</p>
+                    </div>
+                </div>
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-full px-4">
+                     <div class="relative w-full md:w-2/3 mx-auto">
+                        <input type="text" id="searchInput" placeholder="Cari produk, UMKM, atau kategori..." class="w-full py-3 px-6 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-sawahlunto-blue-light shadow-xl">
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-sawahlunto-blue text-white p-2 rounded-full hover:bg-sawahlunto-blue-light transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Highlight Section -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-sawahlunto-blue">Produk Unggulan</h2>
+            <div id="product-highlight" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Data produk unggulan akan dimuat di sini oleh JS -->
+            </div>
+        </section>
+
+        <!-- Kategori Section -->
+        <section id="kategori" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-sawahlunto-blue">Kategori UMKM</h2>
+            <div class="flex flex-wrap justify-center space-x-2 md:space-x-4 mb-8">
+                <button class="category-btn bg-sawahlunto-blue text-white py-2 px-6 rounded-full font-semibold transition-colors hover:bg-sawahlunto-blue-light" data-category="all">Semua</button>
+                <button class="category-btn bg-gray-200 text-gray-800 py-2 px-6 rounded-full font-semibold transition-colors hover:bg-gray-300" data-category="Kuliner">Kuliner</button>
+                <button class="category-btn bg-gray-200 text-gray-800 py-2 px-6 rounded-full font-semibold transition-colors hover:bg-gray-300" data-category="Fashion & Batik">Fashion & Batik</button>
+                <button class="category-btn bg-gray-200 text-gray-800 py-2 px-6 rounded-full font-semibold transition-colors hover:bg-gray-300" data-category="Kerajinan Tangan">Kerajinan Tangan</button>
+                <button class="category-btn bg-gray-200 text-gray-800 py-2 px-6 rounded-full font-semibold transition-colors hover:bg-gray-300" data-category="Jasa & Layanan">Jasa & Layanan</button>
+            </div>
+        </section>
+
+        <!-- Kecamatan Section -->
+        <section id="kecamatan" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-sawahlunto-blue">Wilayah Kecamatan</h2>
+            <div class="flex flex-wrap justify-center space-x-2 md:space-x-4 mb-8">
+                <button class="kecamatan-btn bg-sawahlunto-blue text-white py-2 px-6 rounded-full font-semibold transition-colors hover:bg-sawahlunto-blue-light" data-kecamatan="all">Semua</button>
+                <button class="kecamatan-btn bg-gray-200 text-gray-800 py-2 px-6 rounded-full font-semibold transition-colors hover:bg-gray-300" data-kecamatan="Talawi">Talawi</button>
+                <button class="kecamatan-btn bg-gray-200 text-gray-800 py-2 px-6 rounded-full font-semibold transition-colors hover:bg-gray-300" data-kecamatan="Lembah Segar">Lembah Segar</button>
+                <button class="kecamatan-btn bg-gray-200 text-gray-800 py-2 px-6 rounded-full font-semibold transition-colors hover:bg-gray-300" data-kecamatan="Barangin">Barangin</button>
+                <button class="kecamatan-btn bg-gray-200 text-gray-800 py-2 px-6 rounded-full font-semibold transition-colors hover:bg-gray-300" data-kecamatan="Silungkang">Silungkang</button>
+            </div>
+            <div id="umkm-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Daftar UMKM akan dimuat di sini oleh JS -->
+            </div>
+        </section>
+
+        <!-- UMKM Detail Section (Modal) -->
+        <div id="umkm-detail-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-2xl p-6 max-w-2xl w-full max-h-screen overflow-y-auto relative">
+                <button id="close-modal" class="absolute top-4 right-4 text-gray-600 hover:text-gray-800">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <div id="modal-content">
+                    <!-- Detail UMKM akan dimuat di sini oleh JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Tentang & Kontak Section -->
+        <section id="tentang" class="mb-12 text-center bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold mb-4 text-sawahlunto-blue">Tentang E-Katalog</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto mb-8">
+                E-Katalog UMKM Sawahlunto adalah platform digital yang bertujuan untuk mempromosikan dan mendigitalisasi produk-produk unggulan dari para pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) di Kota Sawahlunto. Melalui platform ini, kami berharap dapat memperluas jangkauan pasar mereka, meningkatkan daya saing, dan pada akhirnya, mendorong kemandirian ekonomi lokal.
+            </p>
+            <h2 class="text-3xl font-bold mb-4 text-sawahlunto-blue">Kontak Kami</h2>
+            <form id="contact-form" class="max-w-xl mx-auto space-y-4">
+                <input type="text" id="contact-name" placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sawahlunto-blue">
+                <input type="email" id="contact-email" placeholder="Email Anda" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sawahlunto-blue">
+                <textarea id="contact-message" rows="4" placeholder="Pesan Anda" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sawahlunto-blue"></textarea>
+                <button type="submit" class="w-full bg-sawahlunto-blue text-white py-3 rounded-xl font-semibold hover:bg-sawahlunto-blue-light transition-colors">Kirim Pesan</button>
+            </form>
+            <div id="contact-message-box" class="mt-4 p-4 rounded-xl text-center hidden"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-sawahlunto-blue text-white text-center py-6">
+        <p>&copy; 2024 E-Katalog UMKM Sawahlunto. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+        // Data Dummy untuk demonstrasi
+        const umkmData = [
+            {
+                id: 1,
+                name: "Rendang Sugril",
+                category: "Kuliner",
+                kecamatan: "Talawi",
+                price: 150000,
+                description: "Rendang daging sapi asli dengan bumbu rempah tradisional, rasanya otentik dan lezat.",
+                images: [
+                    "download (3).jpg",
+                    "https://placehold.co/400x300/e879f9/ffffff?text=Rendang+2",
+                    "https://placehold.co/400x300/e879f9/ffffff?text=Rendang+3"
+                ],
+                contact: "+62 812-3456-7890",
+                whatsapp: "https://wa.me/6281234567890",
+                maps: "https://maps.google.com/maps?q=-0.672019,100.771230",
+                highlight: true
+            },
+            {
+                id: 2,
+                name: "Batik Sawahlunto Jati",
+                category: "Fashion & Batik",
+                kecamatan: "Silungkang",
+                price: 250000,
+                description: "Koleksi batik tulis dengan motif khas Silungkang yang modern dan elegan.",
+                images: [
+                    "https://placehold.co/400x300/81c8f7/ffffff?text=Batik+Jati+1",
+                    "https://placehold.co/400x300/81c8f7/ffffff?text=Batik+Jati+2",
+                    "https://placehold.co/400x300/81c8f7/ffffff?text=Batik+Jati+3"
+                ],
+                contact: "+62 813-9876-5432",
+                whatsapp: "https://wa.me/6281398765432",
+                maps: "https://maps.google.com/maps?q=-0.687342,100.767511",
+                highlight: true
+            },
+            {
+                id: 3,
+                name: "Kerajinan Tambang",
+                category: "Kerajinan Tangan",
+                kecamatan: "Barangin",
+                price: 75000,
+                description: "Hiasan dan aksesoris unik dari limbah batu bara dan bahan tambang lainnya.",
+                images: [
+                    "https://placehold.co/400x300/fb923c/ffffff?text=Kerajinan+1",
+                    "https://placehold.co/400x300/fb923c/ffffff?text=Kerajinan+2",
+                    "https://placehold.co/400x300/fb923c/ffffff?text=Kerajinan+3"
+                ],
+                contact: "+62 856-1122-3344",
+                whatsapp: "https://wa.me/6285611223344",
+                maps: "https://maps.google.com/maps?q=-0.674510,100.781254",
+                highlight: false
+            },
+            {
+                id: 4,
+                name: "Jasa Foto Studio",
+                category: "Jasa & Layanan",
+                kecamatan: "Lembah Segar",
+                price: 500000,
+                description: "Layanan jasa fotografi profesional untuk pre-wedding, acara, dan produk.",
+                images: [
+                    "https://placehold.co/400x300/4ade80/ffffff?text=Jasa+Foto+1",
+                    "https://placehold.co/400x300/4ade80/ffffff?text=Jasa+Foto+2",
+                    "https://placehold.co/400x300/4ade80/ffffff?text=Jasa+Foto+3"
+                ],
+                contact: "+62 878-0099-8877",
+                whatsapp: "https://wa.me/6287800998877",
+                maps: "https://maps.google.com/maps?q=-0.689032,100.779876",
+                highlight: true
+            },
+            {
+                id: 5,
+                name: "Aneka Kue Mak Piah",
+                category: "Kuliner",
+                kecamatan: "Barangin",
+                price: 35000,
+                description: "Berbagai macam kue basah dan kering khas Minang, cocok untuk oleh-oleh.",
+                images: [
+                    "https://placehold.co/400x300/f87171/ffffff?text=Kue+1",
+                    "https://placehold.co/400x300/f87171/ffffff?text=Kue+2",
+                    "https://placehold.co/400x300/f87171/ffffff?text=Kue+3"
+                ],
+                contact: "+62 812-1122-3344",
+                whatsapp: "https://wa.me/6281211223344",
+                maps: "https://maps.google.com/maps?q=-0.675123,100.782011",
+                highlight: false
+            },
+            {
+                id: 6,
+                name: "Tenun Ikat Silungkang",
+                category: "Fashion & Batik",
+                kecamatan: "Silungkang",
+                price: 450000,
+                description: "Kain tenun ikat tradisional dengan motif klasik yang dibuat dengan tangan.",
+                images: [
+                    "https://placehold.co/400x300/94a3b8/ffffff?text=Tenun+1",
+                    "https://placehold.co/400x300/94a3b8/ffffff?text=Tenun+2",
+                    "https://placehold.co/400x300/94a3b8/ffffff?text=Tenun+3"
+                ],
+                contact: "+62 813-9988-7766",
+                whatsapp: "https://wa.me/6281399887766",
+                maps: "https://maps.google.com/maps?q=-0.686543,100.767112",
+                highlight: true
+            },
+        ];
+
+        // Fungsionalitas Website
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const umkmListContainer = document.getElementById('umkm-list');
+            const productHighlightContainer = document.getElementById('product-highlight');
+            const kecamatanBtns = document.querySelectorAll('.kecamatan-btn');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const searchInput = document.getElementById('searchInput');
+            const umkmDetailModal = document.getElementById('umkm-detail-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            const modalContent = document.getElementById('modal-content');
+            const contactForm = document.getElementById('contact-form');
+            const contactMessageBox = document.getElementById('contact-message-box');
+
+            let currentKecamatanFilter = 'all';
+            let currentCategoryFilter = 'all';
+            let currentSearchQuery = '';
+
+            // Toggle Mobile Menu
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Format angka menjadi mata uang Rupiah
+            const formatRupiah = (number) => {
+                return new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0
+                }).format(number);
+            };
+
+            // Render UMKM list
+            function renderUMKMs(data) {
+                umkmListContainer.innerHTML = '';
+                if (data.length === 0) {
+                    umkmListContainer.innerHTML = '<p class="text-center text-gray-500 col-span-full">Tidak ada produk yang ditemukan.</p>';
+                }
+                data.forEach(umkm => {
+                    const card = `
+                        <div class="bg-white rounded-2xl shadow-lg p-4 cursor-pointer hover:shadow-xl transition-shadow duration-300 umkm-card" data-umkm-id="${umkm.id}">
+                            <img src="${umkm.images[0]}" alt="${umkm.name}" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <div class="p-2">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">${umkm.name}</h3>
+                                <p class="text-sm text-gray-500 mb-1">${umkm.category} | ${umkm.kecamatan}</p>
+                                <p class="text-gray-600 line-clamp-3">${umkm.description}</p>
+                                <p class="text-lg font-bold text-sawahlunto-blue mt-2">${formatRupiah(umkm.price)}</p>
+                            </div>
+                        </div>
+                    `;
+                    umkmListContainer.innerHTML += card;
+                });
+            }
+
+            // Render Product Highlights
+            function renderHighlights(data) {
+                productHighlightContainer.innerHTML = '';
+                const highlights = data.filter(umkm => umkm.highlight);
+                highlights.forEach(umkm => {
+                    const card = `
+                        <div class="bg-white rounded-2xl shadow-lg p-4 cursor-pointer hover:shadow-xl transition-shadow duration-300 umkm-card" data-umkm-id="${umkm.id}">
+                            <img src="${umkm.images[0]}" alt="${umkm.name}" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <div class="p-2">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">${umkm.name}</h3>
+                                <p class="text-sm text-gray-500">${umkm.category} | ${umkm.kecamatan}</p>
+                                <p class="text-lg font-bold text-sawahlunto-blue mt-2">${formatRupiah(umkm.price)}</p>
+                            </div>
+                        </div>
+                    `;
+                    productHighlightContainer.innerHTML += card;
+                });
+            }
+
+            // Fungsi untuk mengupdate tampilan tombol aktif
+            function updateButtonActiveState(buttons, activeData) {
+                buttons.forEach(b => {
+                    const dataValue = b.dataset.kecamatan || b.dataset.category;
+                    b.classList.remove('bg-sawahlunto-blue', 'text-white', 'hover:bg-sawahlunto-blue-light');
+                    b.classList.add('bg-gray-200', 'text-gray-800', 'hover:bg-gray-300');
+                    if (dataValue === activeData) {
+                        b.classList.remove('bg-gray-200', 'text-gray-800', 'hover:bg-gray-300');
+                        b.classList.add('bg-sawahlunto-blue', 'text-white', 'hover:bg-sawahlunto-blue-light');
+                    }
+                });
+            }
+
+            // Fungsi utama untuk memfilter dan merender data
+            function filterAndRenderUMKMs() {
+                let filteredData = umkmData;
+
+                // Cek jika ada kata kunci pencarian
+                if (currentSearchQuery) {
+                    const query = currentSearchQuery.toLowerCase();
+                    filteredData = filteredData.filter(umkm =>
+                        umkm.name.toLowerCase().includes(query) ||
+                        umkm.category.toLowerCase().includes(query) ||
+                        umkm.kecamatan.toLowerCase().includes(query) ||
+                        umkm.description.toLowerCase().includes(query)
+                    );
+                } else {
+                    // Filter berdasarkan Kategori & Kecamatan hanya jika tidak ada pencarian
+                    if (currentCategoryFilter !== 'all') {
+                        filteredData = filteredData.filter(umkm => umkm.category === currentCategoryFilter);
+                    }
+                    if (currentKecamatanFilter !== 'all') {
+                        filteredData = filteredData.filter(umkm => umkm.kecamatan === currentKecamatanFilter);
+                    }
+                }
+
+                renderUMKMs(filteredData);
+            }
+
+            // Filter UMKM by kecamatan
+            kecamatanBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentKecamatanFilter = btn.dataset.kecamatan;
+                    currentSearchQuery = ''; // Kosongkan pencarian saat filter diaktifkan
+                    searchInput.value = '';
+                    updateButtonActiveState(kecamatanBtns, currentKecamatanFilter);
+                    updateButtonActiveState(categoryBtns, currentCategoryFilter); // Perbarui tampilan tombol kategori
+                    filterAndRenderUMKMs();
+                });
+            });
+
+            // Filter UMKM by category
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentCategoryFilter = btn.dataset.category;
+                    currentSearchQuery = ''; // Kosongkan pencarian saat filter diaktifkan
+                    searchInput.value = '';
+                    updateButtonActiveState(categoryBtns, currentCategoryFilter);
+                    updateButtonActiveState(kecamatanBtns, currentKecamatanFilter); // Perbarui tampilan tombol kecamatan
+                    filterAndRenderUMKMs();
+                });
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', (e) => {
+                currentSearchQuery = e.target.value;
+                // Atur ulang filter kategori dan kecamatan saat pencarian dimulai
+                currentCategoryFilter = 'all';
+                currentKecamatanFilter = 'all';
+                updateButtonActiveState(categoryBtns, 'all');
+                updateButtonActiveState(kecamatanBtns, 'all');
+                filterAndRenderUMKMs();
+            });
+
+            // Handle UMKM card click to show detail modal - Event delegation
+            document.body.addEventListener('click', (e) => {
+                const card = e.target.closest('.umkm-card');
+                if (card) {
+                    const umkmId = parseInt(card.dataset.umkmId);
+                    const umkm = umkmData.find(item => item.id === umkmId);
+                    if (umkm) {
+                        const thumbnailsHtml = umkm.images.map((imgUrl, index) => `
+                            <img src="${imgUrl}" class="image-thumbnail ${index === 0 ? 'active' : ''}" data-index="${index}" alt="Thumbnail ${index + 1} of ${umkm.name}">
+                        `).join('');
+
+                        modalContent.innerHTML = `
+                            <img id="main-image" src="${umkm.images[0]}" alt="${umkm.name}" class="w-full h-64 object-cover rounded-xl mb-4">
+                            <div class="flex space-x-2 overflow-x-auto mb-4" id="thumbnail-gallery">
+                                ${thumbnailsHtml}
+                            </div>
+                            <h3 class="text-3xl font-bold mb-2 text-sawahlunto-blue">${umkm.name}</h3>
+                            <p class="text-gray-600 mb-4">${umkm.category} | ${umkm.kecamatan}</p>
+                            <p class="text-xl font-bold text-sawahlunto-blue mb-4">${formatRupiah(umkm.price)}</p>
+                            <p class="text-gray-700 mb-4">${umkm.description}</p>
+                            <p class="text-gray-800 mb-2"><strong>Kontak:</strong> ${umkm.contact}</p>
+                            <a href="${umkm.whatsapp}" target="_blank" class="block w-full text-center bg-green-500 text-white py-3 rounded-xl font-semibold mb-4 hover:bg-green-600 transition-colors">Hubungi via WhatsApp</a>
+                            <p class="text-gray-800 mb-2"><strong>Lokasi:</strong></p>
+                            <div class="h-64 rounded-xl overflow-hidden mb-4">
+                                <iframe src="${umkm.maps}&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        `;
+
+                        // Add event listener for thumbnail gallery
+                        const mainImage = document.getElementById('main-image');
+                        const thumbnails = document.querySelectorAll('.image-thumbnail');
+                        thumbnails.forEach(thumb => {
+                            thumb.addEventListener('click', () => {
+                                const newImageSrc = thumb.getAttribute('src');
+                                mainImage.src = newImageSrc;
+                                thumbnails.forEach(t => t.classList.remove('active'));
+                                thumb.classList.add('active');
+                            });
+                        });
+                        
+                        umkmDetailModal.classList.remove('hidden');
+                        umkmDetailModal.classList.add('flex');
+                    }
+                }
+            });
+
+            // Close modal
+            closeModalBtn.addEventListener('click', () => {
+                umkmDetailModal.classList.add('hidden');
+                umkmDetailModal.classList.remove('flex');
+            });
+
+            // Close modal by clicking outside
+            umkmDetailModal.addEventListener('click', (e) => {
+                if (e.target.id === 'umkm-detail-modal') {
+                    umkmDetailModal.classList.add('hidden');
+                    umkmDetailModal.classList.remove('flex');
+                }
+            });
+            
+            // Handle contact form submission
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactMessageBox.classList.remove('hidden', 'bg-red-200', 'text-red-800', 'bg-green-200', 'text-green-800');
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                const message = document.getElementById('contact-message').value;
+
+                if (name && email && message) {
+                    contactMessageBox.innerHTML = 'Terima kasih, pesan Anda telah terkirim!';
+                    contactMessageBox.classList.add('bg-green-200', 'text-green-800');
+                    contactForm.reset();
+                } else {
+                    contactMessageBox.innerHTML = 'Mohon lengkapi semua data!';
+                    contactMessageBox.classList.add('bg-red-200', 'text-red-800');
+                }
+            });
+
+            // Initial render
+            renderHighlights(umkmData);
+            filterAndRenderUMKMs();
+        });
+    </script>
+
+</body>
+</html>
